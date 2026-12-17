@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>오늘의설렘 · 레터링 시안</title>
+<meta name="description" content="오늘의설렘 풍선·박스 레터링 시안 모음. 마음에 드는 시안의 번호와 이미지를 캡처해서 보내주세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의설렘 · 레터링 시안">
+<meta property="og:description" content="마음에 드는 시안의 번호와 이미지를 캡처해서 보내주세요">
+<meta property="og:url" content="https://hy6049-svg.github.io/seollem-lettering/">
+<meta property="og:image" content="https://hy6049-svg.github.io/seollem-lettering/imgs/box01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #fdfaf8;
+    --surface: #ffffff;
+    --surface-2: #f6efe9;
+    --text: #231d1a;
+    --text-sub: #7a6f68;
+    --border: #ebe1d9;
+    --accent: #d96b6b;
+    --accent-soft: #fdeeee;
+    --accent-dark: #b94f4f;
+    --gold: #e69d24;
+    --shadow: 0 2px 12px rgba(35, 29, 26, 0.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171412;
+      --surface: #221d1a;
+      --surface-2: #2d2622;
+      --text: #f5efeb;
+      --text-sub: #ada29a;
+      --border: #3a322d;
+      --accent: #eb7f7f;
+      --accent-soft: rgba(235, 127, 127, 0.16);
+      --accent-dark: #f29a9a;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 14px calc(108px + env(safe-area-inset-bottom));
+  }
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    cursor: pointer;
+  }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 1px 0 0;
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+  .lock-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    color: var(--text-sub);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .lock-btn.unlocked {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .admin-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .admin-bar.open { display: flex; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-primary:active { background: var(--accent-dark); }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .btn-danger {
+    background: #dc2626;
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  /* Category Chips */
+  .cat-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    transition: all 0.15s;
+  }
+  .cat-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Search */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.6;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    outline: none;
+    font-size: 14px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  /* Grid */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  @media (min-width: 640px) {
+    .catalog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  @media (min-width: 900px) {
+    .catalog-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .design-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .design-card:active { transform: scale(0.985); }
+  .design-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .thumb-box {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    color: var(--text-sub);
+  }
+  .code-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(35, 29, 26, 0.72);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .selected-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: none;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .design-card.selected .selected-check { display: grid; }
+  .admin-card-actions {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: none;
+    gap: 5px;
+  }
+  .admin-mode .admin-card-actions { display: flex; }
+  .admin-card-edit {
+    background: rgba(255, 255, 255, 0.94);
+    color: #231d1a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  }
+  .admin-card-del {
+    background: rgba(220, 38, 38, 0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  }
+
+  .card-body {
+    padding: 10px 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cat-tag {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+  }
+  .design-title {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .design-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Empty */
+  .empty-box {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 42px 20px;
+    text-align: center;
+  }
+  .empty-emoji { font-size: 38px; margin-bottom: 8px; }
+  .empty-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .empty-desc { color: var(--text-sub); font-size: 13.5px; line-height: 1.5; }
+
+  /* Bottom Selected Bar */
+  .selected-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 30;
+  }
+  .selected-bar.open { display: flex; }
+  .selected-bar-info { min-width: 0; flex: 1; }
+  .selected-bar-label { font-size: 11.5px; color: var(--accent); font-weight: 700; }
+  .selected-bar-text {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+    padding: 0;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 640px) {
+    .modal-sheet { border-radius: 20px; padding: 20px; }
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .modal-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .preview-big-img {
+    width: 100%;
+    max-height: 56vh;
+    object-fit: contain;
+    border-radius: 14px;
+    background: var(--surface-2);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .field { margin-bottom: 12px; }
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 5px;
+  }
+  .text-input, .text-area {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    outline: none;
+  }
+  .text-input:focus, .text-area:focus { border-color: var(--accent); }
+  .upload-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .upload-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(35, 29, 26, 0.92);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-badge">🎈</div>
+      <div>
+        <h1>오늘의설렘 레터링 시안</h1>
+        <p>마음에 드는 시안의 번호와 이미지를 캡처해서 보내주세요</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Chips -->
+  <div class="cat-scroll" id="catScroll"></div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" class="search-input" id="searchInput" placeholder="시안 번호나 문구, 스타일 검색">
+  </div>
+
+  <!-- Catalog Grid -->
+  <div id="catalogWrap"></div>
+</div>
+
+<!-- Bottom Selected Bar -->
+<div class="selected-bar" id="selectedBar">
+  <div class="selected-bar-info">
+    <div class="selected-bar-label">선택한 시안</div>
+    <div class="selected-bar-text" id="selectedBarText"></div>
+  </div>
+  <button class="btn-primary" id="openSelectedSummaryBtn" style="flex-shrink:0;">선택 확인</button>
+</div>
+
+<!-- Customer Detail Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 id="detailTitle"></h2>
+      <button class="close-btn" id="closeDetailBtn">✕</button>
+    </div>
+    <img id="detailImg" class="preview-big-img" alt="레터링 시안">
+    <div style="margin-bottom:14px;">
+      <span class="cat-tag" id="detailCatTag" style="margin-bottom:6px;display:inline-block;"></span>
+      <div id="detailDesc" style="font-size:14px;color:var(--text-sub);"></div>
+      <div style="margin-top:8px;font-size:12.5px;color:var(--accent);font-weight:600;">📸 이 화면(시안 번호+이미지)을 캡처해서 보내주세요!</div>
+    </div>
+    <button class="btn-primary" id="toggleSelectBtn" style="width:100%;padding:12px;font-size:15px;">이 시안 선택하기</button>
+  </div>
+</div>
+
+<!-- Selected Summary Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2>💌 선택한 레터링 시안</h2>
+      <button class="close-btn" id="closeSummaryBtn">✕</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-sub);">
+      아래 <b>시안 번호와 이미지가 함께 보이도록 화면을 캡처</b>해서 상담창으로 보내주세요!
+    </p>
+    <div id="summaryCardList" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;"></div>
+    <textarea class="text-area" id="summaryText" readonly style="min-height:76px;font-size:13.5px;line-height:1.45;user-select:text;-webkit-user-select:text;"></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn-secondary" id="clearSelectedBtn" style="flex:1;">선택 초기화</button>
+      <button class="btn-primary" id="doneSummaryBtn" style="flex:2;">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const CATS = ["풍선 · 환갑", "풍선 · 칠순", "풍선 · 팔순", "풍선 · 퇴직", "박스용", "풍선 · 키즈"];
+  const ITEMS = [{"id": "box01", "code": "박스01", "title": "오늘의 주인공은 세상에서 제일 멋진 우리 엄마", "category": "박스용", "desc": "박스용 · 엄마 생일, 굵은 고딕 3줄", "img": "imgs/box01.jpg"}, {"id": "box02", "code": "박스02", "title": "할머니 팔순 축하드립니다", "category": "박스용", "desc": "박스용 · 손자·손녀가 할머니께", "img": "imgs/box02.jpg"}, {"id": "box03", "code": "박스03", "title": "어머니께 사랑을 담아 보내드립니다", "category": "박스용", "desc": "박스용 · 짧은 생일 메시지", "img": "imgs/box03.jpg"}, {"id": "box04", "code": "박스04", "title": "사랑하는 딸에게, 생일을 진심으로 축하해", "category": "박스용", "desc": "박스용 · 엄마가 딸에게 (손글씨)", "img": "imgs/box04.jpg"}, {"id": "box05", "code": "박스05", "title": "큰 손글씨 '좋은날' · 과일 그림", "category": "박스용", "desc": "박스용 · 큼직한 손글씨 한 줄", "img": "imgs/box05.jpg"}, {"id": "box06", "code": "박스06", "title": "누군가의 엄마가 되었다는 것", "category": "박스용", "desc": "박스용 · 엄마 생일 감사 메시지, 꽃 포인트", "img": "imgs/box06.jpg"}, {"id": "box07", "code": "박스07", "title": "환갑 축하 · 금빛 잎 장식", "category": "박스용", "desc": "박스용 · '오래오래 건강하세요' (큰 손글씨)", "img": "imgs/box07.jpg"}, {"id": "box08", "code": "박스08", "title": "환갑 축하 · 사위가 드리는 선물", "category": "박스용", "desc": "박스용 · 아들·딸·사위가 함께", "img": "imgs/box08.jpg"}, {"id": "box09", "code": "박스09", "title": "자신이 뭐라고 생각해? 아주 좋은것지!!", "category": "박스용", "desc": "박스용 · 유머러스한 손글씨", "img": "imgs/box09.jpg"}, {"id": "box10", "code": "박스10", "title": "큰 손글씨 '좋은날' · 아들 딸의 선물", "category": "박스용", "desc": "박스용 · 부모님 생신, 큼직한 손글씨", "img": "imgs/box10.jpg"}, {"id": "box11", "code": "박스11", "title": "오늘의 주인공은 세상에서 제일 예쁜 우리 엄마", "category": "박스용", "desc": "박스용 · 엄마 생일, 굵은 고딕 3줄 (짧은 버전)", "img": "imgs/box11.jpg"}, {"id": "box12", "code": "박스12", "title": "자신이 뭐라고 생각해? 아주 좋은것지!", "category": "박스용", "desc": "박스용 · 거친 붓글씨 유머 시안", "img": "imgs/box12.jpg"}, {"id": "box13", "code": "박스13", "title": "자식 키워봤자 소용있지?", "category": "박스용", "desc": "박스용 · 굵은 고딕 한 줄 유머", "img": "imgs/box13.jpg"}, {"id": "box14", "code": "박스14", "title": "잘 키운 아들 둘, 딸이 준비한 선물", "category": "박스용", "desc": "박스용 · 캐릭터 일러스트 (하트)", "img": "imgs/box14.jpg"}, {"id": "box15", "code": "박스15", "title": "Happy Birthday (영문 캘리그라피)", "category": "박스용", "desc": "박스용 · 심플한 영문 시안", "img": "imgs/box15.jpg"}, {"id": "box15_1", "code": "박스15-1", "title": "사랑하는 우리 아빠 칠순 · 손글씨 '좋은날'", "category": "박스용", "desc": "박스용 · 아들·딸·사위·며느리·손주가 함께", "img": "imgs/box15_1.jpg"}, {"id": "box16", "code": "박스16", "title": "축 팔순 · 늘 존경하고 사랑합니다", "category": "박스용", "desc": "박스용 · 큰 '팔순' 손글씨 + 하트", "img": "imgs/box16.jpg"}, {"id": "chilsun01", "code": "칠순01", "title": "유쾌한 칠순 · 100세 시대", "category": "풍선 · 칠순", "desc": "칠순 · '놀고 먹고 마시고' 아들·딸이 함께", "img": "imgs/chilsun01.jpg"}, {"id": "chilsun02", "code": "칠순02", "title": "생신 축하드려요 · 큰 손글씨", "category": "풍선 · 칠순", "desc": "칠순 · '항상 건강하세요' (큰 '좋은날' 손글씨)", "img": "imgs/chilsun02.jpg"}, {"id": "chilsun03", "code": "칠순03", "title": "나이는 숫자 · 예쁜 울 엄마", "category": "풍선 · 칠순", "desc": "칠순 · 세상에서 제일 예쁜 엄마에게", "img": "imgs/chilsun03.jpg"}, {"id": "chilsun04", "code": "칠순04", "title": "유쾌한 칠순 · 꽃 그림", "category": "풍선 · 칠순", "desc": "칠순 · '놀고 먹고 마시고' 사위·며느리·손주까지", "img": "imgs/chilsun04.jpg"}, {"id": "chilsun05", "code": "칠순05", "title": "큰 손글씨 '좋은날' · 가족 감사", "category": "풍선 · 칠순", "desc": "칠순 · '사랑합니다 감사합니다, 오래오래 건강하세요'", "img": "imgs/chilsun05.jpg"}, {"id": "chilsun06", "code": "칠순06", "title": "한자 '古稀' 세로 서예", "category": "풍선 · 칠순", "desc": "칠순 · 사랑하는 아버지의 눈부신 70년 세월", "img": "imgs/chilsun06.jpg"}, {"id": "chilsun07", "code": "칠순07", "title": "큰 손글씨 '좋은날' · Happy Birthday", "category": "풍선 · 칠순", "desc": "칠순 · 영문 캘리그라피 포인트", "img": "imgs/chilsun07.jpg"}, {"id": "chilsun08", "code": "칠순08", "title": "축 칠순 · 꽃처럼 아름다운", "category": "풍선 · 칠순", "desc": "칠순 · '꽃처럼 아름다운 어머님의 생신'", "img": "imgs/chilsun08.jpg"}, {"id": "chilsun09", "code": "칠순09", "title": "칠순 · 이름 세로 배치", "category": "풍선 · 칠순", "desc": "칠순 · '칠순 OOO'처럼 이름을 넣는 세로 시안", "img": "imgs/chilsun09.jpg"}, {"id": "chilsun10", "code": "칠순10", "title": "축 칠순 · 꽃처럼 아름다운 우리 어머님", "category": "풍선 · 칠순", "desc": "칠순 · '샘물이네 올림'으로 마무리", "img": "imgs/chilsun10.jpg"}, {"id": "chilsun11", "code": "칠순11", "title": "한자 '七旬' 세로 서예", "category": "풍선 · 칠순", "desc": "칠순 · 아버지의 70년 세월을 존경합니다", "img": "imgs/chilsun11.jpg"}, {"id": "chilsun12", "code": "칠순12", "title": "한자 '古稀' + 이름 세로", "category": "풍선 · 칠순", "desc": "칠순 · 古稀와 이름을 세로로 넣는 시안", "img": "imgs/chilsun12.jpg"}, {"id": "kids01", "code": "키즈01", "title": "이도하 & 이도현 · 두둥 축하해♥", "category": "풍선 · 키즈", "desc": "키즈 · 쌍둥이 이름 두 줄 + 빨간 하트", "img": "imgs/kids01.jpg"}, {"id": "kids02", "code": "키즈02", "title": "태리야, 세번째 생일 축하해! (2025.08.01)", "category": "풍선 · 키즈", "desc": "키즈 · 이름과 생일 날짜를 넣는 3줄 시안", "img": "imgs/kids02.jpg"}, {"id": "kids03", "code": "키즈03", "title": "첫돌 · 홍지우 (25.02.01) + 세로 손글씨", "category": "풍선 · 키즈", "desc": "키즈 · '건강하게 커줘서 고맙고 사랑해♥' 3줄 세로", "img": "imgs/kids03.jpg"}, {"id": "kids04", "code": "키즈04", "title": "百日 · 장서하 (24.07.18) + 세로 손글씨", "category": "풍선 · 키즈", "desc": "키즈 · '서하의 모든 날들이 꽃이 고운 봄이길♥'", "img": "imgs/kids04.jpg"}, {"id": "kids05", "code": "키즈05", "title": "Happy Birthday · Ha yun (영문 3줄)", "category": "풍선 · 키즈", "desc": "키즈 · 'the future movie director' 영어 손글씨", "img": "imgs/kids05.jpg"}, {"id": "kids06", "code": "키즈06", "title": "百日 · 김규린 (25.09.22) + 세로 손글씨", "category": "풍선 · 키즈", "desc": "키즈 · '쨍쨍이로 만나 규린이가 된 지 백일'", "img": "imgs/kids06.jpg"}, {"id": "kids07", "code": "키즈07", "title": "1st♥ BIRTHDAY · Jang Seoha", "category": "풍선 · 키즈", "desc": "키즈 · 명조체 제목 + 필기체 이름", "img": "imgs/kids07.jpg"}, {"id": "kids08", "code": "키즈08", "title": "이도하 & 이도현 · Happy Birthday", "category": "풍선 · 키즈", "desc": "키즈 · '두둥 축하해♥' 영문+손글씨 혼합", "img": "imgs/kids08.jpg"}, {"id": "kids09", "code": "키즈09", "title": "'너의 아들 생일 축하해' · 아치형", "category": "풍선 · 키즈", "desc": "키즈 · 아래 '너의 앞날을 응원해' 한 줄", "img": "imgs/kids09.jpg"}, {"id": "kids10", "code": "키즈10", "title": "'오늘의 주인공 김지안' · 아치형", "category": "풍선 · 키즈", "desc": "키즈 · 아래 '♥사랑해♥', 이름만 바꾸는 시안", "img": "imgs/kids10.jpg"}, {"id": "kids11", "code": "키즈11", "title": "'오늘의 주인공은 장은하' · 핑크 하트", "category": "풍선 · 키즈", "desc": "키즈 · '♥너의 앞날을 응원해♥' 아치형", "img": "imgs/kids11.jpg"}, {"id": "kids12", "code": "키즈12", "title": "리본 '나도 이제!' · 첫돌 · 서영이", "category": "풍선 · 키즈", "desc": "키즈 · '서영이의 모든날을 응원해♡'", "img": "imgs/kids12.jpg"}, {"id": "kids13", "code": "키즈13", "title": "'오늘의 주인공' · 박주아", "category": "풍선 · 키즈", "desc": "키즈 · 아치형 문구 + 큼직한 이름", "img": "imgs/kids13.jpg"}, {"id": "toejik01", "code": "퇴직01", "title": "월계관 장식 · 축 퇴직 (로고 포함)", "category": "풍선 · 퇴직", "desc": "퇴직 · '쉼 없이 달려오신 아버지 퇴직을 축하드립니다'", "img": "imgs/toejik01.jpg"}, {"id": "toejik02", "code": "퇴직02", "title": "근무 끝! 행복 시작! · 대한민국을 지킨 당신", "category": "풍선 · 퇴직", "desc": "퇴직 · '대한민국을 지킨 당신 이제 꽃길만!'", "img": "imgs/toejik02.jpg"}, {"id": "palsun01", "code": "팔순01", "title": "손글씨 '팔순' · 강직한 80년", "category": "풍선 · 팔순", "desc": "팔순 · '아름다운 할머니의 80년 세월을 존경합니다'", "img": "imgs/palsun01.jpg"}, {"id": "palsun02", "code": "팔순02", "title": "꽃 그림 손글씨 · 내 인생의 로또", "category": "풍선 · 팔순", "desc": "팔순 · '내 인생의 로또 우리 엄마' 생신 축하", "img": "imgs/palsun02.jpg"}, {"id": "palsun03", "code": "팔순03", "title": "아직 80년 · 강직했던 세월", "category": "풍선 · 팔순", "desc": "팔순 · '강직했던 80년 세월을 존경하고 사랑합니다'", "img": "imgs/palsun03.jpg"}, {"id": "palsun04", "code": "팔순04", "title": "꽃 그림 손글씨 · 꽃보다 예쁜 엄마", "category": "풍선 · 팔순", "desc": "팔순 · '꽃보다 예쁜 울 엄마 생신을 축하합니다'", "img": "imgs/palsun04.jpg"}, {"id": "palsun05", "code": "팔순05", "title": "축 팔순 · 가족 감사", "category": "풍선 · 팔순", "desc": "팔순 · '우리 가족이 행복한 건 모두 부모님 덕분'", "img": "imgs/palsun05.jpg"}, {"id": "palsun06", "code": "팔순06", "title": "큰 붓글씨 '소중한 팔순'", "category": "풍선 · 팔순", "desc": "팔순 · '다시 태어나도 아빠 딸'", "img": "imgs/palsun06.jpg"}, {"id": "hwangap01", "code": "환갑01", "title": "초록 잎 손글씨 · 아버님 생신 축하", "category": "풍선 · 환갑", "desc": "환갑 · 멋진 사위 둘이 준비한 큰 손글씨", "img": "imgs/hwangap01.jpg"}, {"id": "hwangap02", "code": "환갑02", "title": "한자 '還甲' 세로 서예", "category": "풍선 · 환갑", "desc": "환갑 · '이제는 즐겁게 사세요, 건강도 챙기시고'", "img": "imgs/hwangap02.jpg"}, {"id": "hwangap03", "code": "환갑03", "title": "월계관 장식 · 축 환갑", "category": "풍선 · 환갑", "desc": "환갑 · '자랑스러운 인생을 살아오셨습니다'", "img": "imgs/hwangap03.jpg"}, {"id": "hwangap04", "code": "환갑04", "title": "축 환갑 · 가족 감사 메시지", "category": "풍선 · 환갑", "desc": "환갑 · '우리 가족이 행복한 건 모두 엄마 덕분'", "img": "imgs/hwangap04.jpg"}, {"id": "hwangap05", "code": "환갑05", "title": "별 손글씨 · 생일 축하드려요", "category": "풍선 · 환갑", "desc": "환갑 · 큰아들·막내딸이 보내는 익살 메시지", "img": "imgs/hwangap05.jpg"}, {"id": "hwangap06", "code": "환갑06", "title": "큰 붓글씨 '환갑' · 하트", "category": "풍선 · 환갑", "desc": "환갑 · 다시 태어나도 함께하고 싶은 가족에게", "img": "imgs/hwangap06.jpg"}, {"id": "hwangap08", "code": "환갑08", "title": "초록 잎 손글씨 · 아버님 생신 축하", "category": "풍선 · 환갑", "desc": "환갑 · 환갑01과 같은 이미지 · 사위 둘의 선물", "img": "imgs/hwangap08.jpg"}, {"id": "hwangap09", "code": "환갑09", "title": "한자 '還甲' 세로 서예", "category": "풍선 · 환갑", "desc": "환갑 · 환갑02와 같은 이미지", "img": "imgs/hwangap09.jpg"}, {"id": "hwangap10", "code": "환갑10", "title": "월계관 장식 · 축 환갑", "category": "풍선 · 환갑", "desc": "환갑 · 환갑03과 같은 이미지", "img": "imgs/hwangap10.jpg"}, {"id": "hwangap11", "code": "환갑11", "title": "축 환갑 · 가족 감사 메시지", "category": "풍선 · 환갑", "desc": "환갑 · 환갑04와 같은 이미지", "img": "imgs/hwangap11.jpg"}, {"id": "hwangap12", "code": "환갑12", "title": "큰 손글씨 · 엄마 덕분", "category": "풍선 · 환갑", "desc": "환갑 · '우리 가족이 행복한 건 모두 엄마 덕분'", "img": "imgs/hwangap12.jpg"}];
+
+  let items = ITEMS.slice();
+  let cats = CATS.slice();
+  let activeCat = '전체';
+  let selectedIds = [];
+  let detailId = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function formatLabel(it) {
+    const code = (it.code || '').trim();
+    const m = code.match(/^([가-힣a-zA-Z]+?)\s*([0-9]+(?:[-_][0-9]+)?)$/);
+    if (m) {
+      const prefix = m[1].endsWith('용') ? m[1] : m[1] + '용';
+      const num = m[2].replace('_', '-');
+      return `${prefix} 레터링문구 ${num}`;
+    }
+    return code || it.title || '';
+  }
+
+  function renderCats() {
+    const wrap = $('catScroll');
+    wrap.innerHTML = '';
+    const allCats = ['전체', ...cats];
+    allCats.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-chip' + (activeCat === c ? ' active' : '');
+      btn.textContent = c;
+      btn.onclick = () => {
+        activeCat = c;
+        renderCats();
+        renderCatalog();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderCatalog() {
+    const wrap = $('catalogWrap');
+    const q = $('searchInput').value.trim().toLowerCase();
+    const list = items.filter((it) => {
+      if (activeCat !== '전체' && it.category !== activeCat) return false;
+      if (!q) return true;
+      return (it.code || '').toLowerCase().includes(q)
+        || (it.title || '').toLowerCase().includes(q)
+        || (it.desc || '').toLowerCase().includes(q)
+        || (it.category || '').toLowerCase().includes(q);
+    });
+
+    if (items.length === 0) {
+      wrap.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'empty-box';
+      const em = document.createElement('div');
+      em.className = 'empty-emoji';
+      em.textContent = '✨';
+      const ti = document.createElement('div');
+      ti.className = 'empty-title';
+      ti.textContent = '레터링 시안을 준비 중이에요';
+      const de = document.createElement('div');
+      de.className = 'empty-desc';
+      de.textContent = '시안 이미지를 보내주시면 분류별로 예쁘게 채워 드릴게요.';
+      box.append(em, ti, de);
+      wrap.appendChild(box);
+      return;
+    }
+
+    if (list.length === 0) {
+      wrap.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'empty-box';
+      const ti = document.createElement('div');
+      ti.className = 'empty-title';
+      ti.textContent = '해당하는 시안이 없어요';
+      const de = document.createElement('div');
+      de.className = 'empty-desc';
+      de.textContent = '다른 분류나 검색어로 찾아보세요.';
+      box.append(ti, de);
+      wrap.appendChild(box);
+      return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'catalog-grid';
+
+    list.forEach((it) => {
+      const isSel = selectedIds.includes(it.id);
+      const card = document.createElement('div');
+      card.className = 'design-card' + (isSel ? ' selected' : '');
+
+      const thumbBox = document.createElement('div');
+      thumbBox.className = 'thumb-box';
+      if (it.img) {
+        const img = document.createElement('img');
+        img.src = it.img;
+        img.alt = it.title || '시안';
+        img.loading = 'lazy';
+        thumbBox.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'thumb-placeholder';
+        ph.textContent = '🎈';
+        thumbBox.appendChild(ph);
+      }
+
+      const codeBadge = document.createElement('span');
+      codeBadge.className = 'code-badge';
+      codeBadge.textContent = it.code || '';
+      thumbBox.appendChild(codeBadge);
+
+      const check = document.createElement('span');
+      check.className = 'selected-check';
+      check.textContent = '✓';
+      thumbBox.appendChild(check);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      const catTag = document.createElement('span');
+      catTag.className = 'cat-tag';
+      catTag.textContent = it.category || '기타';
+
+      const title = document.createElement('div');
+      title.className = 'design-title';
+      title.textContent = formatLabel(it);
+
+      body.append(catTag, title);
+
+      card.append(thumbBox, body);
+      card.onclick = () => openDetailModal(it.id);
+      grid.appendChild(card);
+    });
+
+    wrap.innerHTML = '';
+    wrap.appendChild(grid);
+  }
+
+  function renderSelectedBar() {
+    const bar = $('selectedBar');
+    const chosen = items.filter((it) => selectedIds.includes(it.id));
+    if (chosen.length === 0) {
+      bar.classList.remove('open');
+      return;
+    }
+    bar.classList.add('open');
+    $('selectedBarText').textContent = chosen.map((it) => formatLabel(it)).join(', ');
+  }
+
+  function openDetailModal(id) {
+    const it = items.find((x) => x.id === id);
+    if (!it) return;
+    detailId = id;
+    $('detailTitle').textContent = formatLabel(it);
+    const img = $('detailImg');
+    if (it.img) {
+      img.src = it.img;
+      img.style.display = 'block';
+    } else {
+      img.style.display = 'none';
+    }
+    $('detailCatTag').textContent = it.category || '';
+    $('detailDesc').style.display = 'none';
+    const isSel = selectedIds.includes(id);
+    $('toggleSelectBtn').textContent = isSel ? '선택 해제하기' : '이 시안 선택하기';
+    $('detailModal').classList.add('open');
+  }
+
+  $('closeDetailBtn').onclick = () => $('detailModal').classList.remove('open');
+  $('detailModal').onclick = (e) => { if (e.target === $('detailModal')) $('detailModal').classList.remove('open'); };
+  $('toggleSelectBtn').onclick = () => {
+    if (!detailId) return;
+    const idx = selectedIds.indexOf(detailId);
+    if (idx === -1) {
+      selectedIds.push(detailId);
+      showToast('시안을 선택했어요');
+    } else {
+      selectedIds.splice(idx, 1);
+      showToast('선택을 해제했어요');
+    }
+    $('detailModal').classList.remove('open');
+    renderCatalog();
+    renderSelectedBar();
+  };
+
+  $('openSelectedSummaryBtn').onclick = () => {
+    const chosen = items.filter((it) => selectedIds.includes(it.id));
+    const lines = ['[오늘의설렘 레터링 시안 선택]', ''];
+    const cardList = $('summaryCardList');
+    cardList.innerHTML = '';
+    chosen.forEach((it, idx) => {
+      const label = formatLabel(it);
+      lines.push(`${idx + 1}. ${label}`);
+      const card = document.createElement('div');
+      card.style.cssText = 'border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg);';
+      if (it.img) {
+        const img = document.createElement('img');
+        img.src = it.img;
+        img.alt = label;
+        img.style.cssText = 'width:100%;aspect-ratio:1/1;object-fit:cover;display:block;';
+        card.appendChild(img);
+      }
+      const cap = document.createElement('div');
+      cap.textContent = label;
+      cap.style.cssText = 'padding:6px 8px;font-size:12px;font-weight:700;line-height:1.3;word-break:keep-all;';
+      card.appendChild(cap);
+      cardList.appendChild(card);
+    });
+    $('summaryText').value = lines.join('\n');
+    $('summaryModal').classList.add('open');
+  };
+  $('closeSummaryBtn').onclick = () => $('summaryModal').classList.remove('open');
+  $('doneSummaryBtn').onclick = () => $('summaryModal').classList.remove('open');
+  $('clearSelectedBtn').onclick = () => {
+    selectedIds = [];
+    $('summaryModal').classList.remove('open');
+    renderCatalog();
+    renderSelectedBar();
+  };
+  $('summaryModal').onclick = (e) => { if (e.target === $('summaryModal')) $('summaryModal').classList.remove('open'); };
+
+  $('searchInput').oninput = renderCatalog;
+
+  renderCats();
+  renderCatalog();
+  renderSelectedBar();
+})();
+</script>
+</body>
+</html>
